@@ -1,26 +1,29 @@
 class Solution {
 public:
     int maxScore(vector<int>& cardPoints, int k) {
-        int left=0;
-        int right=cardPoints.size()-1;
+    int n = cardPoints.size();
+    int windowSize = n-k;
+    int minSum = 0;
+    int miniSum = 0;
+    int TotalSum = 0;
 
-        int winSum=0;
-        int maxSum=0;
+    for(int i=0; i<n; i++){
+        TotalSum += cardPoints[i];
+    }
 
-        for(int i=0; i<k; i++){
-            winSum+=cardPoints[i];
-        }
+    for(int i=0; i< windowSize; i++){
+        minSum += cardPoints[i];
+    }
+    miniSum = minSum;
 
-        maxSum=winSum;
+    for(int i = windowSize; i<n; i++){
+        minSum += cardPoints[i];
+        minSum -= cardPoints[i-windowSize];
+        miniSum = min(miniSum,minSum);
+    }
 
-        for(int i=k-1; i>=0; i--){
-            winSum = winSum - cardPoints[i] + cardPoints[right];
-            right--;
+    return TotalSum - miniSum;
 
-            maxSum = max(maxSum,winSum);
-        }
-
-        return maxSum;
 
     }
 };
